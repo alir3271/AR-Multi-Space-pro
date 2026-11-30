@@ -353,6 +353,34 @@ class SettingFragment : PreferenceFragmentCompat() {
                     fos.write(buffer, 0, len)
                 }
             }
+
+            // Include the latest CrashMonitor reports in the shared log.
+            val crashLogDir = File(context.filesDir, "crash_logs")
+            val crashFiles = crashLogDir.listFiles()
+                ?.filter { it.isFile && it.extension == "log" }
+                ?.sortedByDescending { it.lastModified() }
+                ?.take(10)
+                .orEmpty()
+
+            fos.write("\n\n--- CRASH MONITOR REPORTS ---\n".toByteArray(StandardCharsets.UTF_8))
+
+            if (crashFiles.isEmpty()) {
+                fos.write("No CrashMonitor reports found.\n".toByteArray(StandardCharsets.UTF_8))
+            } else {
+                for (crashFile in crashFiles) {
+                    fos.write("\n\n===== ${crashFile.name} =====\n".toByteArray(StandardCharsets.UTF_8))
+                    crashFile.inputStream().use { input ->
+                        val buffer = ByteArray(8192)
+                        var remaining = 512 * 1024
+                        while (remaining > 0) {
+                            val len = input.read(buffer, 0, minOf(buffer.size, remaining))
+                            if (len <= 0) break
+                            fos.write(buffer, 0, len)
+                            remaining -= len
+                        }
+                    }
+                }
+            }
         }
         return outFile
     }
