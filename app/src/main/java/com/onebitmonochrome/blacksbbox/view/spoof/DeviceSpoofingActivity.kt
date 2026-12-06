@@ -7,6 +7,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -37,11 +38,6 @@ class DeviceSpoofingActivity : BaseActivity() {
         initToolbar(viewBinding.toolbarLayout.toolbar, R.string.device_spoofing, true)
         bindCurrentProfile()
         initActions()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        if (::viewBinding.isInitialized) bindCurrentProfile()
     }
 
     private fun bindCurrentProfile() {
@@ -163,8 +159,12 @@ class DeviceSpoofingActivity : BaseActivity() {
             override fun afterTextChanged(s: Editable?) = Unit
         }
         search.addTextChangedListener(watcher)
-        brandFilter.onItemSelectedListener = SimpleSelectionListener { refresh() }
-        categoryFilter.onItemSelectedListener = SimpleSelectionListener { refresh() }
+        val selectionListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = refresh()
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+        brandFilter.onItemSelectedListener = selectionListener
+        categoryFilter.onItemSelectedListener = selectionListener
         refresh()
 
         val dialog = AlertDialog.Builder(this)
