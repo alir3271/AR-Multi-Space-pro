@@ -60,7 +60,7 @@ public final class DeviceSpoofManager {
                 "oriole",
                 "google/oriole/oriole:12/SP1A.210812.015/7679548:user/release-keys",
                 "1A2B3C4D5E6F",
-                stableAndroidId("bbb_default_" + userId)
+                SessionAndroidIdGenerator.generate()
         );
     }
 
@@ -73,7 +73,7 @@ public final class DeviceSpoofManager {
                 "s26plus",
                 "samsung/s26plus/s26plus:16/BBX1.260329.001/S26PLUS:user/release-keys",
                 "S26PBBX260329",
-                stableAndroidId("bbb_samsung_" + userId)
+                SessionAndroidIdGenerator.generate()
         );
     }
 
@@ -110,10 +110,6 @@ public final class DeviceSpoofManager {
             preferences.edit().putString(KEY_ANDROID_ID + userId, generated).commit();
             return generated;
         }
-    }
-
-    private static String randomAndroidId() {
-        return SessionAndroidIdGenerator.generate();
     }
 
     public static void resetToDefaults(int userId) {
@@ -212,12 +208,6 @@ public final class DeviceSpoofManager {
                 return normalized;
             }
         }
-        return stableAndroidId(seed);
-    }
-
-    private static String stableAndroidId(String seed) {
-        // Preset preview IDs are random too; the selected session ID is persisted
-        // independently by getOrCreateAndroidId() and remains stable across restarts.
         return SessionAndroidIdGenerator.generate();
     }
 
