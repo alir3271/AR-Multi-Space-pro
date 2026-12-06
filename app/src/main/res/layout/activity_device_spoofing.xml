@@ -42,7 +42,7 @@
                     android:layout_marginTop="18dp"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="2dp"
-                    app:strokeColor="@color/divider"
+                    app:strokeColor="@color/surface_variant"
                     app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -97,7 +97,7 @@
                             android:layout_height="1dp"
                             android:layout_marginTop="12dp"
                             android:layout_marginBottom="10dp"
-                            android:background="@color/divider" />
+                            android:background="@color/surface_variant" />
 
                     <TextView
                             android:layout_width="match_parent"
