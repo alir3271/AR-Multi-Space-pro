@@ -73,6 +73,9 @@ import top.niunaijun.blackbox.entity.am.ReceiverData;
 
 import top.niunaijun.blackbox.fake.delegate.AppInstrumentation;
 import top.niunaijun.blackbox.fake.delegate.ContentProviderDelegate;
+import top.niunaijun.blackbox.fake.device.DeviceRuntimeSnapshot;
+import top.niunaijun.blackbox.fake.device.DeviceRuntimeReportStore;
+import top.niunaijun.blackbox.fake.device.DeviceSpoofManager;
 
 import top.niunaijun.blackbox.fake.hook.HookManager;
 import top.niunaijun.blackbox.fake.service.HCallbackProxy;
@@ -535,9 +538,33 @@ public class BActivityThread extends IBActivityThread.Stub {
             ContextCompat.fix(mInitialApplication);
             installProviders(mInitialApplication, bindData.processName, bindData.providers);
 
+            // Apply this virtual user's configured profile after provider setup and before
+            // guest Application.onCreate(), so guest code observes the configured process values.
+            try {
+                DeviceSpoofManager.applyToCurrentProcess(BActivityThread.getUserId());
+            } catch (Throwable t) {
+                Slog.w(TAG, "Unable to apply session device QA profile: " + t.getMessage());
+            }
+
             onBeforeApplicationOnCreate(packageName, processName, application);
             AppInstrumentation.get().callApplicationOnCreate(application);
             onAfterApplicationOnCreate(packageName, processName, application);
+
+            // Capture from the guest process only. The report is stored in the host app's
+            // private preferences and keyed by BlackBox virtual user ID.
+            try {
+                int reportUserId = BActivityThread.getUserId();
+                DeviceRuntimeSnapshot snapshot = DeviceRuntimeSnapshot.capture(application);
+                DeviceRuntimeReportStore.recordGuestSnapshot(
+                        reportUserId,
+                        BActivityThread.getAppPackageName(),
+                        BActivityThread.getAppProcessName(),
+                        android.os.Process.myPid(),
+                        snapshot
+                );
+            } catch (Throwable t) {
+                Slog.w(TAG, "Guest runtime QA snapshot failed: " + t.getMessage());
+            }
 
             HookManager.get().checkEnv(HCallbackProxy.class);
         } catch (Exception e) {
