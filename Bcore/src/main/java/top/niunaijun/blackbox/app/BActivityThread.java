@@ -536,15 +536,15 @@ public class BActivityThread extends IBActivityThread.Stub {
             BRActivityThread.get(BlackBoxCore.mainThread())._set_mInitialApplication(mInitialApplication);
             ContextCompat.fix((Context) BRActivityThread.get(BlackBoxCore.mainThread()).getSystemContext());
             ContextCompat.fix(mInitialApplication);
-            installProviders(mInitialApplication, bindData.processName, bindData.providers);
 
-            // Apply this virtual user's configured profile after provider setup and before
-            // guest Application.onCreate(), so guest code observes the configured process values.
+            // Apply configured process properties before guest providers and Application.onCreate().
             try {
                 DeviceSpoofManager.applyToCurrentProcess(BActivityThread.getUserId());
             } catch (Throwable t) {
                 Slog.w(TAG, "Unable to apply session device QA profile: " + t.getMessage());
             }
+
+            installProviders(mInitialApplication, bindData.processName, bindData.providers);
 
             onBeforeApplicationOnCreate(packageName, processName, application);
             AppInstrumentation.get().callApplicationOnCreate(application);
