@@ -59,10 +59,10 @@ Implemented on this branch:
 
 - Replaced the static all-items chooser with a searchable catalog dialog.
 - Added independent brand and category filters plus live result counts.
-- Added a session diagnostics card showing the selected profile source, configured manufacturer/model, test Android ID, and an explicit guest-runtime status.
+- Added a session diagnostics card showing the selected profile source, configured manufacturer/model, session test ID, exact model-only coverage, and explicit guest-runtime status.
 - Added `DeviceRuntimeSnapshot.capture(context)` in Bcore. It captures Build manufacturer/brand/model/device/product/fingerprint, SDK level, and the Android ID as observed by the calling process. It can compare those values against a requested profile.
 - The snapshot API documents an important boundary: it must be called from inside a guest app to measure guest-visible values. Calling it from the host UI only reports host values.
-- The UI deliberately says runtime verification is pending until a guest-process probe actually reports its snapshot. It does not mark a profile as verified merely because preferences were saved.
+- The UI deliberately says runtime verification is pending until a guest-process probe actually reports its snapshot. Catalog assignment clears stale device/product/fingerprint/serial overrides and avoids passing empty or fabricated firmware values into the native spoof layer. It does not mark a profile as verified merely because preferences were saved.
 
 ## Remaining for runtime verification
 
