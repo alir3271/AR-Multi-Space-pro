@@ -32,6 +32,16 @@
     <string name="blackbox_gallery_share_failed">Could not share this media</string>
     <string name="blackbox_gallery_share_label">Send to Black\'s BlackBox Gallery</string>
     <string name="blackbox_gallery_video_badge">VIDEO</string>
+
+    <string name="device_diagnostics_title">Session diagnostics</string>
+    <string name="device_diagnostics_custom_profile">Custom profile · session %1$d</string>
+    <string name="device_diagnostics_catalog_profile">Catalog profile · %1$s</string>
+    <string name="device_diagnostics_runtime_label">Guest runtime verification</string>
+    <string name="device_diagnostics_runtime_pending">Not verified yet. These are saved profile values; guest-app visibility must be checked separately on the test device.</string>
+    <string name="device_catalog_all_brands">All brands</string>
+    <string name="device_catalog_all_categories">All categories</string>
+    <string name="device_catalog_search_hint">Search model, brand or catalog ID</string>
+    <string name="device_catalog_results_count">%1$d of %2$d devices</string>
     <string name="device_catalog_title">Choose a test device model</string>
     <string name="device_catalog_choose">Browse device catalog</string>
     <string name="device_catalog_assigned">Assigned %1$s. This catalog entry updates manufacturer, brand and model only; other Build values are unchanged.</string>
