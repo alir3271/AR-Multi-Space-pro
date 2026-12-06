@@ -31,3 +31,23 @@ Audited on the `feature/ar-device-studio` branch against the existing BlackBox f
 ## Known limits
 
 The current engine virtualizes a subset of process-visible Build fields and the Android ID path. It does not transform the physical host device, hardware-backed attestation, or all device-specific services. The product diagnostics must expose this distinction honestly.
+
+
+## Phase 2 — Device catalog and per-session assignment
+
+Implemented on this branch:
+
+- Added a 106-entry curated model-name catalog across major Android OEM brands.
+- Added immutable `DeviceCatalogEntry` records with stable catalog IDs and category labels.
+- Added a catalog picker to the existing device settings screen.
+- Catalog assignment is stored under the selected BlackBox virtual user ID, so choosing a model in one session does not overwrite another session's selection.
+- The selected catalog ID can be read back with `getSelectedCatalogId(userId)`; manual custom-profile save and reset clear the catalog marker.
+- Added a JUnit catalog test for minimum entry count, required fields, and unique IDs.
+
+Scope is intentionally model-only at this milestone: catalog assignment changes manufacturer, brand, and model. It does not fabricate or silently replace build fingerprints, serials, SoC, display, camera, sensor, or other firmware/hardware properties. Catalog records are curated model labels, not yet a verified firmware-profile dataset. Premium search/filter UI, provenance-backed build-property packs, session diagnostics, and runtime verification remain later milestones.
+
+## Phase 2 verification status
+
+- Source-level catalog count: 106 entries.
+- Unit test added but not executed in this environment.
+- Android build, guest-process visibility, persistence across a real process restart, and multi-session isolation still require CI/device verification.
