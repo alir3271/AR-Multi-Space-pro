@@ -34,9 +34,9 @@
     <string name="blackbox_gallery_video_badge">VIDEO</string>
     <string name="device_catalog_title">Choose a test device model</string>
     <string name="device_catalog_choose">Browse device catalog</string>
-    <string name="device_catalog_assigned">Assigned %1$s to this virtual profile. Restart guest apps to refresh Build values.</string>
+    <string name="device_catalog_assigned">Assigned %1$s. This catalog entry updates manufacturer, brand and model only; other Build values are unchanged.</string>
     <string name="device_catalog_assign_failed">Could not save the device profile assignment</string>
-    <string name="device_spoofing_summary">Change the visible device identity for the current Black\'s BlackBox profile. These values stay inside the container and apply to apps launched in this profile.</string>
+    <string name="device_spoofing_summary">QA model selector for the current virtual profile. Catalog entries update manufacturer, brand and model only; they do not represent a complete firmware identity or change hardware, attestation, or host-device properties.</string>
     <string name="device_spoofing_manufacturer">Device Manufacturer</string>
     <string name="device_spoofing_model">Device Model</string>
     <string name="device_spoofing_android_id">Android ID</string>
