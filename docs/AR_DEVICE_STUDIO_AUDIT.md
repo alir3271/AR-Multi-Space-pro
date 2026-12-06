@@ -51,3 +51,23 @@ Scope is intentionally model-only at this milestone: catalog assignment changes 
 - Source-level catalog count: 106 entries.
 - Unit test added but not executed in this environment.
 - Android build, guest-process visibility, persistence across a real process restart, and multi-session isolation still require CI/device verification.
+
+
+## Phase 3 — Searchable catalog and diagnostics foundation
+
+Implemented on this branch:
+
+- Replaced the static all-items chooser with a searchable catalog dialog.
+- Added independent brand and category filters plus live result counts.
+- Added a session diagnostics card showing the selected profile source, configured manufacturer/model, test Android ID, and an explicit guest-runtime status.
+- Added `DeviceRuntimeSnapshot.capture(context)` in Bcore. It captures Build manufacturer/brand/model/device/product/fingerprint, SDK level, and the Android ID as observed by the calling process. It can compare those values against a requested profile.
+- The snapshot API documents an important boundary: it must be called from inside a guest app to measure guest-visible values. Calling it from the host UI only reports host values.
+- The UI deliberately says runtime verification is pending until a guest-process probe actually reports its snapshot. It does not mark a profile as verified merely because preferences were saved.
+
+## Remaining for runtime verification
+
+- Build and run the project; no CI workflow was triggered for the latest commits at the time of this update.
+- Add a small QA probe APK or equivalent guest-side test harness that calls `DeviceRuntimeSnapshot.capture(context)` inside a BlackBox virtual app and safely returns the result to the host diagnostics screen.
+- Verify Settings.Secure.ANDROID_ID hook behavior and process initialization order on a real Xiaomi 12X (Android 13).
+- Verify separate virtual user IDs retain isolated profiles across app/process restarts.
+- The current catalog remains model-only and is not a complete verified firmware catalog.
