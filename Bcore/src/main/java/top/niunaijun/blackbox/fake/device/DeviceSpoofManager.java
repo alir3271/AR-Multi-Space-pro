@@ -101,7 +101,7 @@ public final class DeviceSpoofManager {
     /** Assigns a model-only catalog entry to one virtual user. Only manufacturer, brand and model are changed. */
     public static boolean assignCatalogProfile(int userId, DeviceCatalogEntry entry) {
         if (entry == null) return false;
-        String brand = slugify(entry.manufacturer);
+        String brand = slugify(entry.brand);
         return prefs().edit()
                 .putString(KEY_CATALOG_ID + userId, entry.id)
                 .putString(KEY_MANUFACTURER + userId, entry.manufacturer)
