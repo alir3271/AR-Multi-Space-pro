@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 
-import java.security.SecureRandom;
 import java.util.Locale;
 
 import top.niunaijun.blackbox.BlackBoxCore;
@@ -26,7 +25,6 @@ public final class DeviceSpoofManager {
     private static final String KEY_SERIAL = "serial_";
     private static final String KEY_ANDROID_ID = "android_id_";
     private static final Object ID_LOCK = new Object();
-    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private DeviceSpoofManager() {
     }
@@ -96,7 +94,7 @@ public final class DeviceSpoofManager {
     /** Creates a fresh test Android ID for this virtual user only. */
     public static String regenerateAndroidId(int userId) {
         synchronized (ID_LOCK) {
-            String androidId = randomAndroidId();
+            String androidId = SessionAndroidIdGenerator.generate();
             prefs().edit().putString(KEY_ANDROID_ID + userId, androidId).commit();
             return androidId;
         }
@@ -108,20 +106,14 @@ public final class DeviceSpoofManager {
             if (isValidAndroidId(existing)) {
                 return existing.toLowerCase(Locale.US);
             }
-            String generated = randomAndroidId();
+            String generated = SessionAndroidIdGenerator.generate();
             preferences.edit().putString(KEY_ANDROID_ID + userId, generated).commit();
             return generated;
         }
     }
 
     private static String randomAndroidId() {
-        byte[] bytes = new byte[8];
-        SECURE_RANDOM.nextBytes(bytes);
-        StringBuilder result = new StringBuilder(16);
-        for (byte value : bytes) {
-            result.append(String.format(Locale.US, "%02x", value & 0xff));
-        }
-        return result.toString();
+        return SessionAndroidIdGenerator.generate();
     }
 
     public static void resetToDefaults(int userId) {
@@ -226,7 +218,7 @@ public final class DeviceSpoofManager {
     private static String stableAndroidId(String seed) {
         // Preset preview IDs are random too; the selected session ID is persisted
         // independently by getOrCreateAndroidId() and remains stable across restarts.
-        return randomAndroidId();
+        return SessionAndroidIdGenerator.generate();
     }
 
     private static String stableSerial(String seed) {
