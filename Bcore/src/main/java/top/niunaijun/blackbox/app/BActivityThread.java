@@ -537,6 +537,13 @@ public class BActivityThread extends IBActivityThread.Stub {
             ContextCompat.fix((Context) BRActivityThread.get(BlackBoxCore.mainThread()).getSystemContext());
             ContextCompat.fix(mInitialApplication);
 
+            // Discard an earlier process report so a failed launch cannot leave stale
+            // diagnostics looking like a fresh runtime verification.
+            try {
+                DeviceRuntimeReportStore.clearReport(BActivityThread.getUserId());
+            } catch (Throwable ignored) {
+            }
+
             // Apply configured process properties before guest providers and Application.onCreate().
             try {
                 DeviceSpoofManager.applyToCurrentProcess(BActivityThread.getUserId());
