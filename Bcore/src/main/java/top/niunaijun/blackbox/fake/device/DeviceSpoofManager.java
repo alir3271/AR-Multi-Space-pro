@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 
+import java.security.SecureRandom;
 import java.util.Locale;
 
 import top.niunaijun.blackbox.BlackBoxCore;
@@ -24,6 +25,8 @@ public final class DeviceSpoofManager {
     private static final String KEY_FINGERPRINT = "fingerprint_";
     private static final String KEY_SERIAL = "serial_";
     private static final String KEY_ANDROID_ID = "android_id_";
+    private static final Object ID_LOCK = new Object();
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private DeviceSpoofManager() {
     }
@@ -37,6 +40,7 @@ public final class DeviceSpoofManager {
     public static DeviceSpoofProfile getProfile(int userId) {
         DeviceSpoofProfile defaults = getDefaultProfile(userId);
         SharedPreferences prefs = prefs();
+        String sessionAndroidId = getOrCreateAndroidId(userId, prefs);
         return new DeviceSpoofProfile(
                 valueOrDefault(prefs.getString(KEY_MANUFACTURER + userId, null), defaults.manufacturer),
                 valueOrDefault(prefs.getString(KEY_BRAND + userId, null), defaults.brand),
@@ -45,7 +49,7 @@ public final class DeviceSpoofManager {
                 valueOrDefault(prefs.getString(KEY_PRODUCT + userId, null), defaults.product),
                 valueOrDefault(prefs.getString(KEY_FINGERPRINT + userId, null), defaults.fingerprint),
                 valueOrDefault(prefs.getString(KEY_SERIAL + userId, null), defaults.serial),
-                valueOrDefault(prefs.getString(KEY_ANDROID_ID + userId, null), defaults.androidId)
+                sessionAndroidId
         );
     }
 
@@ -87,6 +91,37 @@ public final class DeviceSpoofManager {
                 .putString(KEY_SERIAL + userId, profile.serial)
                 .putString(KEY_ANDROID_ID + userId, profile.androidId)
                 .commit();
+    }
+
+    /** Creates a fresh test Android ID for this virtual user only. */
+    public static String regenerateAndroidId(int userId) {
+        synchronized (ID_LOCK) {
+            String androidId = randomAndroidId();
+            prefs().edit().putString(KEY_ANDROID_ID + userId, androidId).commit();
+            return androidId;
+        }
+    }
+
+    private static String getOrCreateAndroidId(int userId, SharedPreferences preferences) {
+        synchronized (ID_LOCK) {
+            String existing = preferences.getString(KEY_ANDROID_ID + userId, null);
+            if (isValidAndroidId(existing)) {
+                return existing.toLowerCase(Locale.US);
+            }
+            String generated = randomAndroidId();
+            preferences.edit().putString(KEY_ANDROID_ID + userId, generated).commit();
+            return generated;
+        }
+    }
+
+    private static String randomAndroidId() {
+        byte[] bytes = new byte[8];
+        SECURE_RANDOM.nextBytes(bytes);
+        StringBuilder result = new StringBuilder(16);
+        for (byte value : bytes) {
+            result.append(String.format(Locale.US, "%02x", value & 0xff));
+        }
+        return result.toString();
     }
 
     public static void resetToDefaults(int userId) {
@@ -189,12 +224,9 @@ public final class DeviceSpoofManager {
     }
 
     private static String stableAndroidId(String seed) {
-        String hash = Md5Utils.md5(seed);
-        if (TextUtils.isEmpty(hash)) {
-            return "0f0f0f0f0f0f0f0f";
-        }
-        String normalized = hash.toLowerCase(Locale.US);
-        return normalized.length() >= 16 ? normalized.substring(0, 16) : String.format(Locale.US, "%1$-16s", normalized).replace(' ', '0');
+        // Preset preview IDs are random too; the selected session ID is persisted
+        // independently by getOrCreateAndroidId() and remains stable across restarts.
+        return randomAndroidId();
     }
 
     private static String stableSerial(String seed) {
