@@ -156,7 +156,7 @@ class DeviceSpoofingActivity : BaseActivity() {
         }
         val search = EditText(this).apply {
             hint = getString(R.string.device_catalog_search_hint)
-            singleLine = true
+            isSingleLine = true
             setCompoundDrawablePadding(dp(8))
         }
         val brandFilter = Spinner(this).apply {
