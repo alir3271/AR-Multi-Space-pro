@@ -36,6 +36,88 @@
                     android:textColor="@color/primary_text"
                     android:textSize="14sp" />
 
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="@color/divider"
+                    app:strokeWidth="1dp">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/device_diagnostics_title"
+                            android:textColor="@color/primary_text"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                    <TextView
+                            android:id="@+id/diagnostics_profile_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="@color/primary_text"
+                            android:textSize="13sp" />
+
+                    <TextView
+                            android:id="@+id/diagnostics_manufacturer_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="13sp" />
+
+                    <TextView
+                            android:id="@+id/diagnostics_model_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="13sp" />
+
+                    <TextView
+                            android:id="@+id/diagnostics_android_id_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="monospace"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="12sp" />
+
+                    <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@color/divider" />
+
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/device_diagnostics_runtime_label"
+                            android:textColor="@color/primary_text"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+
+                    <TextView
+                            android:id="@+id/diagnostics_runtime_value"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/device_diagnostics_runtime_pending"
+                            android:textColor="@color/secondary_text"
+                            android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <com.google.android.material.button.MaterialButton
                     android:id="@+id/select_device_catalog_button"
                     android:layout_width="match_parent"
