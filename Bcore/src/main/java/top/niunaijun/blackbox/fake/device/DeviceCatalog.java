@@ -11,6 +11,12 @@ import java.util.Locale;
  */
 public final class DeviceCatalog {
     private static final String[][] ROWS = {
+        {"samsung-galaxy-z-fold6","Samsung","Galaxy Z Fold6","Foldable"},
+        {"samsung-galaxy-z-fold5","Samsung","Galaxy Z Fold5","Foldable"},
+        {"samsung-galaxy-z-flip6","Samsung","Galaxy Z Flip6","Foldable"},
+        {"samsung-galaxy-z-flip5","Samsung","Galaxy Z Flip5","Foldable"},
+        {"samsung-galaxy-tab-s9-ultra","Samsung","Galaxy Tab S9 Ultra","Tablet"},
+        {"samsung-galaxy-tab-s9","Samsung","Galaxy Tab S9","Tablet"},
         {"samsung-galaxy-s24-ultra","Samsung","Galaxy S24 Ultra","Phone"},
         {"samsung-galaxy-s24-plus","Samsung","Galaxy S24+","Phone"},
         {"samsung-galaxy-s24","Samsung","Galaxy S24","Phone"},
@@ -31,6 +37,7 @@ public final class DeviceCatalog {
         {"samsung-galaxy-a34","Samsung","Galaxy A34 5G","Phone"},
         {"samsung-galaxy-a25","Samsung","Galaxy A25 5G","Phone"},
         {"samsung-galaxy-a15","Samsung","Galaxy A15","Phone"},
+        {"google-pixel-tablet","Google","Pixel Tablet","Tablet"},
         {"google-pixel-9-pro-xl","Google","Pixel 9 Pro XL","Phone"},
         {"google-pixel-9-pro","Google","Pixel 9 Pro","Phone"},
         {"google-pixel-9","Google","Pixel 9","Phone"},
@@ -43,6 +50,8 @@ public final class DeviceCatalog {
         {"google-pixel-6-pro","Google","Pixel 6 Pro","Phone"},
         {"google-pixel-6","Google","Pixel 6","Phone"},
         {"google-pixel-6a","Google","Pixel 6a","Phone"},
+        {"xiaomi-pad-6","Xiaomi","Pad 6","Tablet"},
+        {"xiaomi-pad-6s-pro","Xiaomi","Pad 6S Pro 12.4","Tablet"},
         {"xiaomi-14-ultra","Xiaomi","14 Ultra","Phone"},
         {"xiaomi-14","Xiaomi","14","Phone"},
         {"xiaomi-13-ultra","Xiaomi","13 Ultra","Phone"},
@@ -64,6 +73,7 @@ public final class DeviceCatalog {
         {"poco-f5","POCO","F5","Phone"},
         {"poco-x6-pro","POCO","X6 Pro","Phone"},
         {"poco-x6","POCO","X6","Phone"},
+        {"oneplus-pad","OnePlus","Pad","Tablet"},
         {"oneplus-12","OnePlus","12","Phone"},
         {"oneplus-12r","OnePlus","12R","Phone"},
         {"oneplus-11","OnePlus","11","Phone"},
@@ -98,7 +108,7 @@ public final class DeviceCatalog {
         {"motorola-edge-30-ultra","Motorola","Edge 30 Ultra","Phone"},
         {"motorola-moto-g84","Motorola","Moto G84 5G","Phone"},
         {"motorola-moto-g73","Motorola","Moto G73 5G","Phone"},
-        {"motorola-razr-40-ultra","Motorola","Razr 40 Ultra","Phone"},
+        {"motorola-razr-40-ultra","Motorola","Razr 40 Ultra","Foldable"},
         {"nokia-x30","Nokia","X30 5G","Phone"},
         {"nokia-g60","Nokia","G60 5G","Phone"},
         {"nokia-g42","Nokia","G42 5G","Phone"},
@@ -114,7 +124,8 @@ public final class DeviceCatalog {
         {"huawei-p60-pro","HUAWEI","P60 Pro","Phone"},
         {"huawei-mate-50-pro","HUAWEI","Mate 50 Pro","Phone"},
         {"tecno-camon-30-premier","TECNO","Camon 30 Premier 5G","Phone"},
-        {"tecno-phantom-v-fold","TECNO","Phantom V Fold","Phone"},
+        {"tecno-phantom-v-fold","TECNO","Phantom V Fold","Foldable"},
+        {"lenovo-tab-p12","Lenovo","Tab P12","Tablet"},
         {"infinix-zero-30","Infinix","Zero 30 5G","Phone"},
         {"infinix-gt-20-pro","Infinix","GT 20 Pro","Phone"}
     };
