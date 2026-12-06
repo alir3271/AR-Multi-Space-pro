@@ -89,6 +89,7 @@ public final class DeviceSpoofManager {
                 .putString(KEY_FINGERPRINT + userId, profile.fingerprint)
                 .putString(KEY_SERIAL + userId, profile.serial)
                 .putString(KEY_ANDROID_ID + userId, profile.androidId)
+                .remove(KEY_CATALOG_ID + userId)
                 .commit();
     }
 
