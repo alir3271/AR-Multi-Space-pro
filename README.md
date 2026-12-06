@@ -11,7 +11,7 @@ AR Hide Me is an Android app-compatibility workspace focused on isolated virtual
 
 This project packages the upstream virtualization work under the AR Hide Me brand while preserving transparent compatibility-testing limits.
 
-- Priority target: BlackBox working in Work Profile + Instagram support
+- Priority target: reliable app compatibility across personal and work profiles, including social and messaging apps
 
 - Not everything works yet (and it might never fully do). This fork is deliberately focused on apps I use.
 
@@ -19,7 +19,7 @@ This project packages the upstream virtualization work under the AR Hide Me bran
 - No game support for now (it’s a whole different level of work).
 
 
-## Changes vs BlackBox & NewBlackbox
+## Compatibility and feature work
 
 - Work profiles now work 100% in my validation path
 
