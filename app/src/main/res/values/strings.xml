@@ -42,7 +42,7 @@
     <string name="device_diagnostics_runtime_verified">Guest report received • configured fields match</string>
     <string name="device_diagnostics_runtime_mismatch">Guest report received • configured fields differ</string>
     <string name="device_diagnostics_report_details">Source: %1$s • PID %2$d • SDK %4$d • %3$s</string>
-    <string name="device_diagnostics_value_pair">Configured: %1$s\\nGuest: %2$s</string>
+    <string name="device_diagnostics_value_pair">Configured: %1$s\nGuest: %2$s</string>
 
     <string name="device_catalog_all_brands">All brands</string>
     <string name="device_catalog_all_categories">All categories</string>
