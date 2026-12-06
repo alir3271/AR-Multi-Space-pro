@@ -23,6 +23,7 @@ import com.onebitmonochrome.blacksbbox.util.toast
 import com.onebitmonochrome.blacksbbox.view.base.BaseActivity
 import top.niunaijun.blackbox.fake.device.DeviceCatalog
 import top.niunaijun.blackbox.fake.device.DeviceCatalogEntry
+import top.niunaijun.blackbox.fake.device.DeviceModelCodeReference
 import top.niunaijun.blackbox.fake.device.DeviceRuntimeReportStore
 import top.niunaijun.blackbox.fake.device.DeviceSpoofManager
 import top.niunaijun.blackbox.fake.device.DeviceSpoofProfile
@@ -102,6 +103,7 @@ class DeviceSpoofingActivity : BaseActivity() {
 
     private fun initActions() {
         viewBinding.selectDeviceCatalogButton.setOnClickListener { showDeviceCatalog() }
+        viewBinding.modelCodeReferenceButton.setOnClickListener { showModelCodeReference() }
 
         viewBinding.acceptChangeButton.setOnClickListener {
             val manufacturer = viewBinding.deviceManufacturerEdit.text?.toString().orEmpty().trim()
@@ -231,6 +233,56 @@ class DeviceSpoofingActivity : BaseActivity() {
             }
         }
         dialog.show()
+    }
+
+
+    /**
+     * Manufacturer model-number lookup only. Selecting an entry never changes a session profile.
+     */
+    private fun showModelCodeReference() {
+        val allEntries = DeviceModelCodeReference.getAll()
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(8), dp(20), 0)
+        }
+        val search = EditText(this).apply {
+            hint = getString(R.string.device_model_code_search_hint)
+            isSingleLine = true
+        }
+        val count = TextView(this).apply {
+            textSize = 12f
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        val list = ListView(this).apply {
+            dividerHeight = dp(1)
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(380))
+        }
+        container.addView(search)
+        container.addView(count)
+        container.addView(list)
+        val adapter = ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, mutableListOf())
+        list.adapter = adapter
+        fun refresh() {
+            val query = search.text?.toString().orEmpty().trim()
+            val filtered = DeviceModelCodeReference.search(query)
+            adapter.clear()
+            adapter.addAll(filtered.map {
+                "${it.manufacturer} · ${it.marketingName}\nMODEL: ${it.modelNumber} · ${it.region}\nSource: ${it.sourceUrl}"
+            })
+            count.text = getString(R.string.device_model_code_results_count, filtered.size, allEntries.size)
+        }
+        search.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = refresh()
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        refresh()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.device_model_code_reference_title)
+            .setMessage(R.string.device_model_code_reference_read_only)
+            .setView(container)
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
