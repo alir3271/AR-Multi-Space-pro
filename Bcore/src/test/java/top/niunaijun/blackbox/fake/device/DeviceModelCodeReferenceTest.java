@@ -26,4 +26,13 @@ public class DeviceModelCodeReferenceTest {
         assertEquals("Pixel 9 Pro", DeviceModelCodeReference.search("Pixel 9 Pro").get(1).marketingName);
         assertTrue(DeviceModelCodeReference.search("no-such-device").isEmpty());
     }
+    @Test public void officialOnePlusReferencesCoverPost2020Models() {
+        assertTrue(DeviceModelCodeReference.search("CPH2747").stream()
+                .anyMatch(entry -> "OnePlus 15".equals(entry.marketingName)));
+        assertTrue(DeviceModelCodeReference.search("LE2113").stream()
+                .anyMatch(entry -> "OnePlus 9".equals(entry.marketingName)));
+        assertTrue(DeviceModelCodeReference.search("CPH2719").stream()
+                .anyMatch(entry -> entry.sourceUrl.contains("oneplus.com/uk/pstisoc")));
+    }
+
 }
