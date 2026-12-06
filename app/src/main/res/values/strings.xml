@@ -38,7 +38,7 @@
     <string name="device_diagnostics_catalog_profile">Catalog profile · %1$s</string>
     <string name="device_diagnostics_scope">Configured: manufacturer, brand, model and session test ID. Not assigned: device codename, product, fingerprint, serial, chipset or hardware services.</string>
     <string name="device_diagnostics_runtime_label">Guest runtime verification</string>
-    <string name="device_diagnostics_runtime_pending">Not verified yet. These are saved profile values; guest-app visibility must be checked separately on the test device.</string>
+    <string name="device_diagnostics_runtime_pending">Pending. Launch or restart a guest app in this virtual session to capture fresh guest-visible values.</string>
     <string name="device_diagnostics_runtime_verified">Guest report received • configured fields match</string>
     <string name="device_diagnostics_runtime_mismatch">Guest report received • configured fields differ</string>
     <string name="device_diagnostics_report_details">Source: %1$s • PID %2$d • SDK %4$d • %3$s</string>
