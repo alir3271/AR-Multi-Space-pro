@@ -47,6 +47,12 @@ class DeviceSpoofingActivity : BaseActivity() {
             toast(R.string.device_spoofing_saved)
         }
 
+        viewBinding.regenerateAndroidIdButton.setOnClickListener {
+            DeviceSpoofManager.regenerateAndroidId(currentUserID())
+            bindCurrentProfile()
+            toast(R.string.device_spoofing_android_id_regenerated)
+        }
+
         viewBinding.resetDefaultsButton.setOnClickListener {
             DeviceSpoofManager.resetToDefaults(currentUserID())
             bindCurrentProfile()
