@@ -54,19 +54,31 @@ public final class DeviceRuntimeSnapshot {
         );
     }
 
-    /** Compares only the properties currently represented by DeviceSpoofProfile. */
-    public boolean matches(DeviceSpoofProfile expected) {
-        if (expected == null) return false;
-        return same(manufacturer, expected.manufacturer)
-                && same(brand, expected.brand)
-                && same(model, expected.model)
-                && same(device, expected.device)
-                && same(product, expected.product)
-                && same(fingerprint, expected.fingerprint)
-                && same(androidId, expected.androidId);
+    public static DeviceRuntimeSnapshot fromValues(String manufacturer, String brand, String model,
+                                                    String device, String product, String fingerprint,
+                                                    String androidId, int sdkInt) {
+        return new DeviceRuntimeSnapshot(manufacturer, brand, model, device, product,
+                fingerprint, androidId, sdkInt);
     }
 
-    private static boolean same(String actual, String expected) {
-        return actual != null && expected != null && actual.equals(expected);
+    /**
+     * Compares only configured fields. Empty profile fields mean "not configured"
+     * (for example, model-only catalog entries) and are deliberately not treated as
+     * mismatches or as evidence that those fields were virtualized.
+     */
+    public boolean matches(DeviceSpoofProfile expected) {
+        if (expected == null) return false;
+        return matchesConfigured(manufacturer, expected.manufacturer)
+                && matchesConfigured(brand, expected.brand)
+                && matchesConfigured(model, expected.model)
+                && matchesConfigured(device, expected.device)
+                && matchesConfigured(product, expected.product)
+                && matchesConfigured(fingerprint, expected.fingerprint)
+                && matchesConfigured(androidId, expected.androidId);
+    }
+
+    private static boolean matchesConfigured(String actual, String expected) {
+        if (expected == null || expected.length() == 0) return true;
+        return actual != null && actual.equals(expected);
     }
 }
