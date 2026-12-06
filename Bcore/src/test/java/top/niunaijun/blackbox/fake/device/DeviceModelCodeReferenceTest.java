@@ -1,0 +1,29 @@
+package top.niunaijun.blackbox.fake.device;
+
+import org.junit.Test;
+import java.util.HashSet;
+import java.util.Set;
+import static org.junit.Assert.*;
+
+public class DeviceModelCodeReferenceTest {
+    @Test public void referencesAreReadOnlySourcedAndUnique() {
+        Set<String> codes = new HashSet<>();
+        assertTrue(DeviceModelCodeReference.getAll().size() >= 8);
+        for (DeviceModelCodeReference entry : DeviceModelCodeReference.getAll()) {
+            assertNotNull(entry.manufacturer);
+            assertFalse(entry.manufacturer.trim().isEmpty());
+            assertNotNull(entry.marketingName);
+            assertFalse(entry.marketingName.trim().isEmpty());
+            assertNotNull(entry.modelNumber);
+            assertFalse(entry.modelNumber.trim().isEmpty());
+            assertTrue(entry.sourceUrl.startsWith("https://"));
+            assertTrue("duplicate model code: " + entry.modelNumber, codes.add(entry.modelNumber));
+        }
+    }
+
+    @Test public void searchMatchesModelNumberAndMarketingName() {
+        assertEquals("SM-S928B/DS", DeviceModelCodeReference.search("SM-S928B").get(0).modelNumber);
+        assertEquals("Pixel 9 Pro", DeviceModelCodeReference.search("Pixel 9 Pro").get(1).marketingName);
+        assertTrue(DeviceModelCodeReference.search("no-such-device").isEmpty());
+    }
+}
