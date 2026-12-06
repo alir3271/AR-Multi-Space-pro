@@ -23,9 +23,12 @@ import com.onebitmonochrome.blacksbbox.util.toast
 import com.onebitmonochrome.blacksbbox.view.base.BaseActivity
 import top.niunaijun.blackbox.fake.device.DeviceCatalog
 import top.niunaijun.blackbox.fake.device.DeviceCatalogEntry
+import top.niunaijun.blackbox.fake.device.DeviceRuntimeReportStore
 import top.niunaijun.blackbox.fake.device.DeviceSpoofManager
 import top.niunaijun.blackbox.fake.device.DeviceSpoofProfile
 import java.util.Locale
+import java.text.SimpleDateFormat
+import java.util.Date
 
 class DeviceSpoofingActivity : BaseActivity() {
 
@@ -54,7 +57,31 @@ class DeviceSpoofingActivity : BaseActivity() {
         viewBinding.diagnosticsManufacturerValue.text = profile.manufacturer
         viewBinding.diagnosticsModelValue.text = profile.model
         viewBinding.diagnosticsAndroidIdValue.text = profile.androidId
-        viewBinding.diagnosticsRuntimeValue.text = getString(R.string.device_diagnostics_runtime_pending)
+
+        val report = DeviceRuntimeReportStore.getLatestReport(sessionId)
+        if (report == null) {
+            viewBinding.diagnosticsRuntimeValue.text = getString(R.string.device_diagnostics_runtime_pending)
+        } else {
+            val matches = report.snapshot.matches(profile)
+            val status = getString(
+                if (matches) R.string.device_diagnostics_runtime_verified
+                else R.string.device_diagnostics_runtime_mismatch
+            )
+            val capturedAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
+                .format(Date(report.capturedAtMillis))
+            val details = getString(
+                R.string.device_diagnostics_report_details,
+                report.packageName,
+                report.pid,
+                capturedAt
+            )
+            viewBinding.diagnosticsRuntimeValue.text = "$status\\n$details"
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        bindCurrentProfile()
     }
 
     private fun initActions() {
@@ -74,18 +101,21 @@ class DeviceSpoofingActivity : BaseActivity() {
                 return@setOnClickListener
             }
 
+            DeviceRuntimeReportStore.clearReport(sessionId)
             DeviceSpoofManager.saveUserProfile(sessionId, manufacturer, model, androidId)
             bindCurrentProfile()
             toast(R.string.device_spoofing_saved)
         }
 
         viewBinding.regenerateAndroidIdButton.setOnClickListener {
+            DeviceRuntimeReportStore.clearReport(sessionId)
             DeviceSpoofManager.regenerateAndroidId(sessionId)
             bindCurrentProfile()
             toast(R.string.device_spoofing_android_id_regenerated)
         }
 
         viewBinding.resetDefaultsButton.setOnClickListener {
+            DeviceRuntimeReportStore.clearReport(sessionId)
             DeviceSpoofManager.resetToDefaults(sessionId)
             bindCurrentProfile()
             toast(R.string.device_spoofing_reset)
@@ -175,6 +205,7 @@ class DeviceSpoofingActivity : BaseActivity() {
         list.setOnItemClickListener { _, _, position, _ ->
             val selected: DeviceCatalogEntry = filtered[position]
             if (DeviceSpoofManager.assignCatalogProfile(sessionId, selected)) {
+                DeviceRuntimeReportStore.clearReport(sessionId)
                 bindCurrentProfile()
                 toast(getString(R.string.device_catalog_assigned, selected.model))
                 dialog.dismiss()
