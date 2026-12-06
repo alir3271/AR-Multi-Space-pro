@@ -41,14 +41,16 @@ public final class DeviceRuntimeReportStore {
         return new File(directory, "guest_" + userId + ".json");
     }
 
-    private static <T> T withLock(int userId, LockedOperation<T> operation) {
+    private static synchronized <T> T withLock(int userId, LockedOperation<T> operation) {
         if (userId < 0) return null;
-        File report = reportFile(userId);
-        File lockFile = new File(report.getParentFile(), report.getName() + ".lock");
-        try (RandomAccessFile lockHandle = new RandomAccessFile(lockFile, "rw");
+        try {
+            File report = reportFile(userId);
+            File lockFile = new File(report.getParentFile(), report.getName() + ".lock");
+            try (RandomAccessFile lockHandle = new RandomAccessFile(lockFile, "rw");
              FileChannel channel = lockHandle.getChannel();
-             FileLock ignored = channel.lock()) {
-            return operation.run(report);
+                 FileLock ignored = channel.lock()) {
+                return operation.run(report);
+            }
         } catch (Exception e) {
             return null;
         }
