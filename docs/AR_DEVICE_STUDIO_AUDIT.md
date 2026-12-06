@@ -93,3 +93,10 @@ Implemented on the development branch:
 - The profile application timing, report persistence across process restart, and multi-session isolation have not been device-tested.
 - Gradle build and automated tests have not been run successfully in this work session. No APK or passing CI result is claimed.
 - This mechanism reports process-visible software properties only. It does not change physical hardware, hardware-backed identifiers, attestation, or Play Integrity results.
+
+
+## Android CI workflow
+
+- Added `.github/workflows/android-ci.yml` on `feature/ar-device-studio`.
+- It provisions Temurin Java 21, Android SDK 35, build-tools 35.0.0, and NDK 29.0.13846066, then runs `testDebugUnitTest assembleDebug` and uploads debug APKs on success.
+- The workflow file is committed, but GitHub has not yet reported a run for its introducing commit. Build and test status therefore remain unverified.
