@@ -86,6 +86,15 @@
                     android:textAllCaps="false" />
 
             <com.google.android.material.button.MaterialButton
+                    android:id="@+id/regenerate_android_id_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/device_spoofing_regenerate_android_id"
+                    android:textAllCaps="false" />
+
+            <com.google.android.material.button.MaterialButton
                     android:id="@+id/reset_defaults_button"
                     style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="match_parent"
