@@ -36,6 +36,14 @@
                     android:textColor="@color/primary_text"
                     android:textSize="14sp" />
 
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/select_device_catalog_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/device_catalog_choose"
+                    android:textAllCaps="false" />
+
             <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
