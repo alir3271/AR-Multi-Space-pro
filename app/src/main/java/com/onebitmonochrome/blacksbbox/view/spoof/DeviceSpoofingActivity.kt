@@ -49,7 +49,7 @@ class DeviceSpoofingActivity : BaseActivity() {
     private fun renderDiagnostics(profile: DeviceSpoofProfile) {
         val catalogId = DeviceSpoofManager.getSelectedCatalogId(sessionId)
         viewBinding.diagnosticsProfileValue.text =
-            if (catalogId.isNullOrBlank()) getString(R.string.device_diagnostics_custom_profile)
+            if (catalogId.isNullOrBlank()) getString(R.string.device_diagnostics_custom_profile, sessionId)
             else getString(R.string.device_diagnostics_catalog_profile, catalogId)
         viewBinding.diagnosticsManufacturerValue.text = profile.manufacturer
         viewBinding.diagnosticsModelValue.text = profile.model
