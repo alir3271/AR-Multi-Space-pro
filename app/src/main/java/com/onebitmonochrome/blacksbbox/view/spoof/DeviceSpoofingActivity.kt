@@ -67,13 +67,29 @@ class DeviceSpoofingActivity : BaseActivity() {
                 if (matches) R.string.device_diagnostics_runtime_verified
                 else R.string.device_diagnostics_runtime_mismatch
             )
+            viewBinding.diagnosticsManufacturerValue.text = getString(
+                R.string.device_diagnostics_value_pair,
+                profile.manufacturer,
+                report.snapshot.manufacturer.orEmpty()
+            )
+            viewBinding.diagnosticsModelValue.text = getString(
+                R.string.device_diagnostics_value_pair,
+                profile.model,
+                report.snapshot.model.orEmpty()
+            )
+            viewBinding.diagnosticsAndroidIdValue.text = getString(
+                R.string.device_diagnostics_value_pair,
+                profile.androidId,
+                report.snapshot.androidId.orEmpty()
+            )
             val capturedAt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
                 .format(Date(report.capturedAtMillis))
             val details = getString(
                 R.string.device_diagnostics_report_details,
                 report.packageName,
                 report.pid,
-                capturedAt
+                capturedAt,
+                report.snapshot.sdkInt
             )
             viewBinding.diagnosticsRuntimeValue.text = "$status\n$details"
         }
