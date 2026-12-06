@@ -50,6 +50,11 @@
     <string name="device_catalog_results_count">%1$d of %2$d devices</string>
     <string name="device_catalog_title">Choose a test device model</string>
     <string name="device_catalog_choose">Explore device catalogue</string>
+    <string name="device_model_code_reference_button">Verified model-number reference (read-only)</string>
+    <string name="device_model_code_reference_title">Manufacturer model-number reference</string>
+    <string name="device_model_code_reference_read_only">Reference lookup only. Entries are not applied to guest sessions. Only sourced codes are listed; the catalog will expand as additional manufacturer records are verified.</string>
+    <string name="device_model_code_search_hint">Search brand, model name or model number</string>
+    <string name="device_model_code_results_count">%1$d verified references of %2$d</string>
     <string name="device_catalog_assigned">Assigned %1$s. This catalog entry updates manufacturer, brand and model only; other Build values are unchanged.</string>
     <string name="device_catalog_assign_failed">Could not save the device profile assignment</string>
     <string name="device_spoofing_summary">Choose a device model for app compatibility testing. This changes only the configured guest-visible fields listed below; it does not change the phone hardware, firmware, security attestation or Google certification.</string>
