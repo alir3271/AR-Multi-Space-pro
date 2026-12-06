@@ -131,6 +131,15 @@
                     android:text="@string/device_catalog_choose"
                     android:textAllCaps="false" />
 
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/model_code_reference_button"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/device_model_code_reference_button"
+                    android:textAllCaps="false" />
+
             <com.google.android.material.textfield.TextInputLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
