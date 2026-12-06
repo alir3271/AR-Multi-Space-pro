@@ -24,6 +24,7 @@ public final class DeviceSpoofManager {
     private static final String KEY_FINGERPRINT = "fingerprint_";
     private static final String KEY_SERIAL = "serial_";
     private static final String KEY_ANDROID_ID = "android_id_";
+    private static final String KEY_CATALOG_ID = "catalog_id_";
     private static final Object ID_LOCK = new Object();
 
     private DeviceSpoofManager() {
@@ -91,6 +92,22 @@ public final class DeviceSpoofManager {
                 .commit();
     }
 
+    /** Assigns a model-only catalog entry to one virtual user. Only manufacturer, brand and model are changed. */
+    public static boolean assignCatalogProfile(int userId, DeviceCatalogEntry entry) {
+        if (entry == null) return false;
+        String brand = slugify(entry.manufacturer);
+        return prefs().edit()
+                .putString(KEY_CATALOG_ID + userId, entry.id)
+                .putString(KEY_MANUFACTURER + userId, entry.manufacturer)
+                .putString(KEY_BRAND + userId, brand)
+                .putString(KEY_MODEL + userId, entry.model)
+                .commit();
+    }
+
+    public static String getSelectedCatalogId(int userId) {
+        return prefs().getString(KEY_CATALOG_ID + userId, "");
+    }
+
     /** Creates a fresh test Android ID for this virtual user only. */
     public static String regenerateAndroidId(int userId) {
         synchronized (ID_LOCK) {
@@ -122,6 +139,7 @@ public final class DeviceSpoofManager {
                 .remove(KEY_FINGERPRINT + userId)
                 .remove(KEY_SERIAL + userId)
                 .remove(KEY_ANDROID_ID + userId)
+                .remove(KEY_CATALOG_ID + userId)
                 .commit();
     }
 
