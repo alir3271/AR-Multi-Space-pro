@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:textColor="@color/primary_text"
                 android:textSize="16sp"
-                android:textStyle="medium"
+                android:fontFamily="sans-serif-medium"
                 tools:text="Session 1" />
 
         <Switch
