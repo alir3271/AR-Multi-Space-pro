@@ -146,7 +146,7 @@ class DeviceSpoofingActivity : BaseActivity() {
     private fun showDeviceCatalog() {
         val allEntries = DeviceCatalog.getAll()
         val brands = listOf(getString(R.string.device_catalog_all_brands)) +
-            allEntries.map { it.manufacturer }.distinct().sorted()
+            allEntries.map { it.brand }.distinct().sorted()
         val categories = listOf(getString(R.string.device_catalog_all_categories)) +
             allEntries.map { it.category }.distinct().sorted()
 
@@ -190,13 +190,14 @@ class DeviceSpoofingActivity : BaseActivity() {
                 val matchesQuery = query.isBlank() ||
                     entry.manufacturer.lowercase(Locale.ROOT).contains(query) ||
                     entry.model.lowercase(Locale.ROOT).contains(query) ||
-                    entry.id.lowercase(Locale.ROOT).contains(query)
-                val matchesBrand = selectedBrand == brands.first() || entry.manufacturer == selectedBrand
+                    entry.id.lowercase(Locale.ROOT).contains(query) ||
+                    entry.brand.lowercase(Locale.ROOT).contains(query)
+                val matchesBrand = selectedBrand == brands.first() || entry.brand == selectedBrand
                 val matchesCategory = selectedCategory == categories.first() || entry.category == selectedCategory
                 matchesQuery && matchesBrand && matchesCategory
             }
             adapter.clear()
-            adapter.addAll(filtered.map { "${it.manufacturer}  •  ${it.model}\n${it.category} · ${it.id}" })
+            adapter.addAll(filtered.map { "${it.manufacturer} / ${it.brand}  •  ${it.model}\n${it.category} · ${it.id}" })
             count.text = getString(R.string.device_catalog_results_count, filtered.size, allEntries.size)
         }
         val watcher = object : TextWatcher {
