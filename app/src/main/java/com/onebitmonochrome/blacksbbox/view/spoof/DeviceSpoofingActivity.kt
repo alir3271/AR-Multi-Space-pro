@@ -75,7 +75,7 @@ class DeviceSpoofingActivity : BaseActivity() {
                 report.pid,
                 capturedAt
             )
-            viewBinding.diagnosticsRuntimeValue.text = "$status\\n$details"
+            viewBinding.diagnosticsRuntimeValue.text = "$status\n$details"
         }
     }
 
