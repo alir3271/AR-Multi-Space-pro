@@ -1,13 +1,15 @@
-# Blacks BlackBox - [▣] ᚠᛟᚱᚲ
+# AR Hide Me
 
-Android app virtualization fork focused on modern Android compatibility and practical validation workflows.
+A branded Android app-compatibility workspace built on the AR Hide Me virtualization project.
+
+AR Hide Me is an Android app-compatibility workspace focused on isolated virtual sessions, practical QA diagnostics and modern Android support.
 
 **In short**: Android 14+ support, Android 16 network/compat hardening, QoL improvements, and slight privacy hardening!
 
 
 ## Why this fork? + Scope
 
-I made this fork to make the apps I actually care about usable in a virtualized setup.
+This project packages the upstream virtualization work under the AR Hide Me brand while preserving transparent compatibility-testing limits.
 
 - Priority target: BlackBox working in Work Profile + Instagram support
 
@@ -32,7 +34,7 @@ I made this fork to make the apps I actually care about usable in a virtualized 
 ### 10.05.26 - 4.71 Update: .apks support and gallery reworked and updated slightly
 
 #### Gallery . ݁₊ ⊹ . ݁˖ . ݁
-Gallery preview now exposes a ```Share to app``` sheet inside Black's B-Box. Images and videos are shared as URIs, and the selected app is started with temporary read permission when it supports the content type.
+Gallery preview now exposes a ```Share to app``` sheet inside AR Hide Me. Images and videos are shared as URIs, and the selected app is started with temporary read permission when it supports the content type.
 
 #### APKS / Split APK install
 Added support for installing `.apks` bundles inside Black's B-Box.
