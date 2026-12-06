@@ -2,12 +2,14 @@ package com.onebitmonochrome.blacksbbox.view.spoof
 
 import android.content.Context
 import android.content.Intent
+import androidx.appcompat.app.AlertDialog
 import android.os.Bundle
 import com.onebitmonochrome.blacksbbox.R
 import com.onebitmonochrome.blacksbbox.databinding.ActivityDeviceSpoofingBinding
 import com.onebitmonochrome.blacksbbox.util.inflate
 import com.onebitmonochrome.blacksbbox.util.toast
 import com.onebitmonochrome.blacksbbox.view.base.BaseActivity
+import top.niunaijun.blackbox.fake.device.DeviceCatalog
 import top.niunaijun.blackbox.fake.device.DeviceSpoofManager
 import top.niunaijun.blackbox.fake.device.DeviceSpoofProfile
 
@@ -28,6 +30,24 @@ class DeviceSpoofingActivity : BaseActivity() {
     }
 
     private fun initActions() {
+        viewBinding.selectDeviceCatalogButton.setOnClickListener {
+            val entries = DeviceCatalog.getAll()
+            val labels = entries.map { "${it.manufacturer} • ${it.model}" }.toTypedArray()
+            AlertDialog.Builder(this)
+                .setTitle(R.string.device_catalog_title)
+                .setItems(labels) { _, index ->
+                    val selected = entries[index]
+                    if (DeviceSpoofManager.assignCatalogProfile(currentUserID(), selected)) {
+                        bindCurrentProfile()
+                        toast(getString(R.string.device_catalog_assigned, selected.model))
+                    } else {
+                        toast(R.string.device_catalog_assign_failed)
+                    }
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+
         viewBinding.acceptChangeButton.setOnClickListener {
             val manufacturer = viewBinding.deviceManufacturerEdit.text?.toString().orEmpty().trim()
             val model = viewBinding.deviceModelEdit.text?.toString().orEmpty().trim()
