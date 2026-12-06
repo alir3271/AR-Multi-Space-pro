@@ -1,6 +1,5 @@
 package top.niunaijun.blackbox.fake.device;
 
-import android.content.Context;
 import android.text.TextUtils;
 import android.util.AtomicFile;
 
@@ -9,7 +8,6 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
