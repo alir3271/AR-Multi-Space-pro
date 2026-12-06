@@ -71,3 +71,25 @@ Implemented on this branch:
 - Verify Settings.Secure.ANDROID_ID hook behavior and process initialization order on a real Xiaomi 12X (Android 13).
 - Verify separate virtual user IDs retain isolated profiles across app/process restarts.
 - The current catalog remains model-only and is not a complete verified firmware catalog.
+
+
+## Phase 4 — Guest runtime probe and local report channel
+
+Implemented on the development branch:
+
+- The BlackBox guest process now applies the selected session profile before guest content providers and the guest Application.onCreate() are initialized.
+- After guest Application.onCreate(), the guest process captures Build manufacturer, brand, model, device, product, fingerprint, SDK level, and Settings.Secure.ANDROID_ID from its own process context.
+- A per-virtual-user report is written to the host app's private files directory using an atomic file replacement and a cross-process file lock. No network upload or external broadcast is used.
+- The host diagnostics screen reads the report on resume and shows the source guest package, PID, capture time, and whether configured profile fields match.
+- Changing, regenerating, resetting, or reassigning a profile clears its previous report so an old snapshot is not shown as current.
+- Model-only catalog profiles compare only configured fields. Empty device/product/fingerprint values are treated as not configured, not as a verified transformation.
+- Added unit tests for model-only comparison, configured-field mismatch, and missing actual values.
+- Settings provider interception now routes the Settings.Secure GET_secure/android_id provider call to the current BlackBox user's persisted test ID. This is a source-level implementation and still requires runtime validation on Android 13.
+
+## Phase 4 verification status and limitations
+
+- The guest report path is implemented in source, but has not yet been exercised by a built APK or a running guest app. Runtime status must remain Pending until a report is received on-device.
+- The Settings provider call signature can vary by Android release/OEM. The interception is deliberately limited to the settings provider's GET_secure/android_id request; it still needs Xiaomi 12X / Android 13 verification.
+- The profile application timing, report persistence across process restart, and multi-session isolation have not been device-tested.
+- Gradle build and automated tests have not been run successfully in this work session. No APK or passing CI result is claimed.
+- This mechanism reports process-visible software properties only. It does not change physical hardware, hardware-backed identifiers, attestation, or Play Integrity results.
