@@ -382,6 +382,14 @@ public final class DeviceCatalog {
         {"itel-s24","itel","S24","Phone"},
         {"itel-p55-5g","itel","P55 5G","Phone"},
         {"itel-p40-plus","itel","P40+","Phone"},
+        {"redmi-note-14-pro-5g","Redmi","Redmi Note 14 Pro 5G","Phone"},
+        {"samsung-galaxy-s25","Samsung","Galaxy S25","Phone"},
+        {"realme-12-pro-5g","realme","12 Pro 5G","Phone"},
+        {"realme-13-pro-5g","realme","13 Pro 5G","Phone"},
+        {"realme-14-pro-5g","realme","14 Pro 5G","Phone"},
+        {"infinix-hot-60-pro","Infinix","HOT 60 Pro","Phone"},
+        {"infinix-hot-50-pro","Infinix","HOT 50 Pro","Phone"},
+        {"tecno-spark-20-pro","TECNO","SPARK 20 Pro","Phone"},
     };
 
     private DeviceCatalog() { }
