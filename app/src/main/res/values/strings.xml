@@ -32,6 +32,10 @@
     <string name="blackbox_gallery_share_failed">Could not share this media</string>
     <string name="blackbox_gallery_share_label">Send to Black\'s BlackBox Gallery</string>
     <string name="blackbox_gallery_video_badge">VIDEO</string>
+    <string name="device_catalog_title">Choose a test device model</string>
+    <string name="device_catalog_choose">Browse device catalog</string>
+    <string name="device_catalog_assigned">Assigned %1$s to this virtual profile. Restart guest apps to refresh Build values.</string>
+    <string name="device_catalog_assign_failed">Could not save the device profile assignment</string>
     <string name="device_spoofing_summary">Change the visible device identity for the current Black\'s BlackBox profile. These values stay inside the container and apply to apps launched in this profile.</string>
     <string name="device_spoofing_manufacturer">Device Manufacturer</string>
     <string name="device_spoofing_model">Device Model</string>
