@@ -558,7 +558,7 @@ public class BActivityThread extends IBActivityThread.Stub {
             onAfterApplicationOnCreate(packageName, processName, application);
 
             // Capture from the guest process only. The report is stored in the host app's
-            // private preferences and keyed by BlackBox virtual user ID.
+            // private files directory and keyed by BlackBox virtual user ID.
             try {
                 int reportUserId = BActivityThread.getUserId();
                 DeviceRuntimeSnapshot snapshot = DeviceRuntimeSnapshot.capture(application);
