@@ -217,9 +217,9 @@ class AppBehaviorLabActivity : AppCompatActivity() {
         Thread {
             val result = try {
                 scenario.beforeRequest()
-                "PASS · request hook allowed the request (${mode.name.lowercase(Locale.US)})"
+                "PASS · test hook returned normally (${mode.name.lowercase(Locale.US)})"
             } catch (error: Exception) {
-                "EXPECTED TEST RESULT · ${error.message}"
+                "EXPECTED SIMULATION RESULT · ${error.message}"
             }
             runOnUiThread { statusOutput.text = result }
         }.start()
