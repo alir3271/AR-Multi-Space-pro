@@ -8,9 +8,15 @@ import org.json.JSONObject;
  * It does not create real accounts, sign in, or send network traffic.
  */
 public final class AccountActivitySimulator {
-    private static final String[] ACTIONS = {
-            "APP_OPEN", "SESSION_REFRESH", "PROFILE_READ", "CONTENT_VIEW",
-            "CONTENT_CREATE", "LOGOUT", "LOGIN_ATTEMPT"
+    private static final String[][] SCENARIOS = {
+            {"baseline", "APP_OPEN", "PROFILE_READ", "CONTENT_VIEW", "LOGOUT"},
+            {"burst_activity", "APP_OPEN", "CONTENT_CREATE", "CONTENT_CREATE", "CONTENT_CREATE"},
+            {"repeated_auth_failures", "LOGIN_ATTEMPT", "LOGIN_ATTEMPT", "LOGIN_ATTEMPT", "LOGIN_ATTEMPT"}
+    };
+    private static final String[] EXPECTED_SIGNALS = {
+            "normal_session",
+            "burst_rate_limit_candidate",
+            "authentication_failure_threshold_candidate"
     };
 
     private AccountActivitySimulator() { }
@@ -27,15 +33,19 @@ public final class AccountActivitySimulator {
             report.put("accountCount", accounts);
             report.put("eventsPerAccount", events);
             for (int account = 1; account <= accounts; account++) {
+                int scenarioIndex = (account - 1) % SCENARIOS.length;
+                String[] scenario = SCENARIOS[scenarioIndex];
                 JSONObject session = new JSONObject();
                 JSONArray timeline = new JSONArray();
                 String alias = "qa-account-" + String.format(java.util.Locale.US, "%02d", account);
                 session.put("accountAlias", alias);
                 session.put("isSynthetic", true);
+                session.put("scenario", scenario[0]);
+                session.put("expectedTestSignal", EXPECTED_SIGNALS[scenarioIndex]);
                 for (int event = 0; event < events; event++) {
                     JSONObject item = new JSONObject();
                     item.put("sequence", event + 1);
-                    item.put("action", ACTIONS[(event + account - 1) % ACTIONS.length]);
+                    item.put("action", scenario[1 + (event % (scenario.length - 1))]);
                     item.put("offsetMillis", event * 1500L + account * 250L);
                     item.put("requestId", java.util.UUID.randomUUID().toString());
                     timeline.put(item);
