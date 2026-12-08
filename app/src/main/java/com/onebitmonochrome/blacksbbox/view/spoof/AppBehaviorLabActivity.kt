@@ -94,7 +94,7 @@ class AppBehaviorLabActivity : AppCompatActivity() {
         column.addView(TextView(this).apply {
             text = "IMPORTANT: Android ID, Advertising ID, IMEI, serial, installation ID and fingerprint shown here are synthetic app-level fixtures. They are not system identifiers and are not visible to other apps. Use them through AppBehaviorTestKit in your own debug/test build."
             textSize = 12f
-            setTextColor(getColor(R.color.secondary_text))
+            setTextColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.secondary_text))
             setPadding(dp(4), dp(16), dp(4), 0)
         })
         return scroll
@@ -130,7 +130,7 @@ class AppBehaviorLabActivity : AppCompatActivity() {
     private fun bodyText(value: String) = TextView(this).apply {
         text = value
         textSize = 13f
-        setTextColor(getColor(R.color.secondary_text))
+        setTextColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.secondary_text))
         setPadding(0, dp(8), 0, dp(8))
     }
 
