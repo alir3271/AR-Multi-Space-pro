@@ -91,6 +91,17 @@ class AppBehaviorLabActivity : AppCompatActivity() {
             addView(actionButton("Generate 3-account activity report") { createActivityReport() })
         })
 
+        column.addView(card {
+            addView(sectionTitle("PLAY INTEGRITY · REAL VERDICT"))
+            addView(bodyText("NOT CONFIGURED. A genuine verdict must be requested by the app under test with Google's official Play Integrity API and verified by that app owner's backend. AR Hide Me will not fabricate a verdict."))
+            addView(bodyText("Required setup: Google Cloud project number, Play Integrity enabled for the target app, and a staging HTTPS token-verification endpoint."))
+        })
+
+        column.addView(card {
+            addView(sectionTitle("BACKEND RISK & DEVICE ASSOCIATION"))
+            addView(bodyText("Local QA JSON reports are ready to export. Real device association and risk decisions must be computed by your staging backend after it receives test events and verified integrity tokens. No backend endpoint is configured in this build."))
+        })
+
         column.addView(TextView(this).apply {
             text = "IMPORTANT: Android ID, Advertising ID, IMEI, serial, installation ID and fingerprint shown here are synthetic app-level fixtures. They are not system identifiers and are not visible to other apps. Use them through AppBehaviorTestKit in your own debug/test build."
             textSize = 12f
