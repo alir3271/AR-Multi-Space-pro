@@ -8,6 +8,10 @@
         
         <item name="colorSecondary">@color/primary_light</item>
         <item name="colorSecondaryVariant">@color/primary</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.ARHideMe.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.ARHideMe.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.ARHideMe.Large</item>
         <item name="colorOnSecondary">@color/white</item>
         <item name="android:colorBackground">@color/background</item>
         <item name="colorSurface">@color/surface</item>
@@ -19,6 +23,21 @@
         
 
         <item name="actionMenuTextColor">@color/on_surface</item>
+    </style>
+
+    <style name="ShapeAppearance.ARHideMe.Small" parent="ShapeAppearance.MaterialComponents.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.ARHideMe.Medium" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">18dp</item>
+    </style>
+
+    <style name="ShapeAppearance.ARHideMe.Large" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
     </style>
 
     <style name="ToolBarColorStyle" parent="ThemeOverlay.AppCompat.ActionBar">

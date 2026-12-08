@@ -16,10 +16,10 @@
     <application
         android:name=".app.App"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ar_hide_me_launcher"
         android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ar_hide_me_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.BlackBox"
         android:enableOnBackInvokedCallback="true"
@@ -46,6 +46,7 @@
         <activity android:name=".view.setting.SettingActivity" />
         <activity android:name=".view.gms.GmsManagerActivity" />
         <activity android:name=".view.spoof.DeviceSpoofingActivity" />
+        <activity android:name=".view.spoof.AppBehaviorLabActivity" android:exported="false" />
         <activity
             android:name=".view.gallery.BlackBoxGalleryPreviewActivity"
             android:exported="false" />

@@ -24,6 +24,8 @@ public final class DeviceSpoofManager {
     private static final String KEY_FINGERPRINT = "fingerprint_";
     private static final String KEY_SERIAL = "serial_";
     private static final String KEY_ANDROID_ID = "android_id_";
+    private static final String KEY_CATALOG_ID = "catalog_id_";
+    private static final Object ID_LOCK = new Object();
 
     private DeviceSpoofManager() {
     }
@@ -37,15 +39,21 @@ public final class DeviceSpoofManager {
     public static DeviceSpoofProfile getProfile(int userId) {
         DeviceSpoofProfile defaults = getDefaultProfile(userId);
         SharedPreferences prefs = prefs();
+        String sessionAndroidId = getOrCreateAndroidId(userId, prefs);
+        boolean modelOnlyCatalogProfile = !TextUtils.isEmpty(prefs.getString(KEY_CATALOG_ID + userId, null));
+        String deviceFallback = modelOnlyCatalogProfile ? "" : defaults.device;
+        String productFallback = modelOnlyCatalogProfile ? "" : defaults.product;
+        String fingerprintFallback = modelOnlyCatalogProfile ? "" : defaults.fingerprint;
+        String serialFallback = modelOnlyCatalogProfile ? "" : defaults.serial;
         return new DeviceSpoofProfile(
                 valueOrDefault(prefs.getString(KEY_MANUFACTURER + userId, null), defaults.manufacturer),
                 valueOrDefault(prefs.getString(KEY_BRAND + userId, null), defaults.brand),
                 valueOrDefault(prefs.getString(KEY_MODEL + userId, null), defaults.model),
-                valueOrDefault(prefs.getString(KEY_DEVICE + userId, null), defaults.device),
-                valueOrDefault(prefs.getString(KEY_PRODUCT + userId, null), defaults.product),
-                valueOrDefault(prefs.getString(KEY_FINGERPRINT + userId, null), defaults.fingerprint),
-                valueOrDefault(prefs.getString(KEY_SERIAL + userId, null), defaults.serial),
-                valueOrDefault(prefs.getString(KEY_ANDROID_ID + userId, null), defaults.androidId)
+                valueOrDefault(prefs.getString(KEY_DEVICE + userId, null), deviceFallback),
+                valueOrDefault(prefs.getString(KEY_PRODUCT + userId, null), productFallback),
+                valueOrDefault(prefs.getString(KEY_FINGERPRINT + userId, null), fingerprintFallback),
+                valueOrDefault(prefs.getString(KEY_SERIAL + userId, null), serialFallback),
+                sessionAndroidId
         );
     }
 
@@ -58,7 +66,7 @@ public final class DeviceSpoofManager {
                 "oriole",
                 "google/oriole/oriole:12/SP1A.210812.015/7679548:user/release-keys",
                 "1A2B3C4D5E6F",
-                stableAndroidId("bbb_default_" + userId)
+                SessionAndroidIdGenerator.generate()
         );
     }
 
@@ -71,7 +79,7 @@ public final class DeviceSpoofManager {
                 "s26plus",
                 "samsung/s26plus/s26plus:16/BBX1.260329.001/S26PLUS:user/release-keys",
                 "S26PBBX260329",
-                stableAndroidId("bbb_samsung_" + userId)
+                SessionAndroidIdGenerator.generate()
         );
     }
 
@@ -86,7 +94,49 @@ public final class DeviceSpoofManager {
                 .putString(KEY_FINGERPRINT + userId, profile.fingerprint)
                 .putString(KEY_SERIAL + userId, profile.serial)
                 .putString(KEY_ANDROID_ID + userId, profile.androidId)
+                .remove(KEY_CATALOG_ID + userId)
                 .commit();
+    }
+
+    /** Assigns a model-only catalog entry to one virtual user. Only manufacturer, brand and model are changed. */
+    public static boolean assignCatalogProfile(int userId, DeviceCatalogEntry entry) {
+        if (entry == null) return false;
+        String brand = slugify(entry.brand);
+        return prefs().edit()
+                .putString(KEY_CATALOG_ID + userId, entry.id)
+                .putString(KEY_MANUFACTURER + userId, entry.manufacturer)
+                .putString(KEY_BRAND + userId, brand)
+                .putString(KEY_MODEL + userId, entry.model)
+                .remove(KEY_DEVICE + userId)
+                .remove(KEY_PRODUCT + userId)
+                .remove(KEY_FINGERPRINT + userId)
+                .remove(KEY_SERIAL + userId)
+                .commit();
+    }
+
+    public static String getSelectedCatalogId(int userId) {
+        return prefs().getString(KEY_CATALOG_ID + userId, "");
+    }
+
+    /** Creates a fresh test Android ID for this virtual user only. */
+    public static String regenerateAndroidId(int userId) {
+        synchronized (ID_LOCK) {
+            String androidId = SessionAndroidIdGenerator.generate();
+            prefs().edit().putString(KEY_ANDROID_ID + userId, androidId).commit();
+            return androidId;
+        }
+    }
+
+    private static String getOrCreateAndroidId(int userId, SharedPreferences preferences) {
+        synchronized (ID_LOCK) {
+            String existing = preferences.getString(KEY_ANDROID_ID + userId, null);
+            if (isValidAndroidId(existing)) {
+                return existing.toLowerCase(Locale.US);
+            }
+            String generated = SessionAndroidIdGenerator.generate();
+            preferences.edit().putString(KEY_ANDROID_ID + userId, generated).commit();
+            return generated;
+        }
     }
 
     public static void resetToDefaults(int userId) {
@@ -99,6 +149,7 @@ public final class DeviceSpoofManager {
                 .remove(KEY_FINGERPRINT + userId)
                 .remove(KEY_SERIAL + userId)
                 .remove(KEY_ANDROID_ID + userId)
+                .remove(KEY_CATALOG_ID + userId)
                 .commit();
     }
 
@@ -106,15 +157,19 @@ public final class DeviceSpoofManager {
         try {
             DeviceSpoofProfile profile = getProfile(userId);
             DeviceBuildSpoofer.apply(profile);
-            NativeCore.setDeviceSpoof(
-                    profile.manufacturer,
-                    profile.brand,
-                    profile.model,
-                    profile.device,
-                    profile.product,
-                    profile.fingerprint,
-                    profile.serial
-            );
+            // Catalog entries are model-only. Do not send invented/empty firmware
+            // identity values into the native layer for these profiles.
+            if (TextUtils.isEmpty(getSelectedCatalogId(userId))) {
+                NativeCore.setDeviceSpoof(
+                        profile.manufacturer,
+                        profile.brand,
+                        profile.model,
+                        profile.device,
+                        profile.product,
+                        profile.fingerprint,
+                        profile.serial
+                );
+            }
             Slog.d(TAG, "Applied device spoof for user " + userId + ": " + profile.manufacturer + " " + profile.model);
         } catch (Throwable e) {
             Slog.w(TAG, "Failed to apply device spoof for user " + userId + ": " + e.getMessage());
@@ -185,16 +240,7 @@ public final class DeviceSpoofManager {
                 return normalized;
             }
         }
-        return stableAndroidId(seed);
-    }
-
-    private static String stableAndroidId(String seed) {
-        String hash = Md5Utils.md5(seed);
-        if (TextUtils.isEmpty(hash)) {
-            return "0f0f0f0f0f0f0f0f";
-        }
-        String normalized = hash.toLowerCase(Locale.US);
-        return normalized.length() >= 16 ? normalized.substring(0, 16) : String.format(Locale.US, "%1$-16s", normalized).replace(' ', '0');
+        return SessionAndroidIdGenerator.generate();
     }
 
     private static String stableSerial(String seed) {

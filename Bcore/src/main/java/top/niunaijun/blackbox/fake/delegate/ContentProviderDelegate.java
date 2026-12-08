@@ -57,7 +57,9 @@ public class ContentProviderDelegate {
                 return new VirtualMediaProviderStub().wrapper(provider, callerPackage);
             case "telephony":
             case "settings":
-                return new SystemProviderStub().wrapper(provider, callerPackage);
+                SystemProviderStub systemProvider = new SystemProviderStub();
+                systemProvider.setAuthority(auth);
+                return systemProvider.wrapper(provider, callerPackage);
             default:
                 return new ContentProviderStub().wrapper(provider, callerPackage);
         }

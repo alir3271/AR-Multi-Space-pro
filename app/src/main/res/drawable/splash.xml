@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@android:color/white" />
-        </shape>
-    </item>
-
-    <item>
-        <bitmap
-                android:gravity="center"
-                android:src="@drawable/ic_launcher_adaptive_foreground" />
-    </item>
+    <item android:drawable="@color/primary_dark" />
+    <item
+            android:drawable="@drawable/ar_hide_me_launcher"
+            android:gravity="center" />
 </layer-list>
