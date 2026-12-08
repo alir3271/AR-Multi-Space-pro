@@ -10,6 +10,7 @@ import android.widget.ScrollView
 import android.widget.Spinner
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.textfield.TextInputEditText
@@ -38,7 +39,7 @@ class AppBehaviorLabActivity : AppCompatActivity() {
     }
 
     private fun buildContent(): ScrollView {
-        val scroll = ScrollView(this).apply { setBackgroundColor(getColor(R.color.background)) }
+        val scroll = ScrollView(this).apply { setBackgroundColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.background)) }
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(22), dp(20), dp(28))
@@ -48,13 +49,13 @@ class AppBehaviorLabActivity : AppCompatActivity() {
         column.addView(TextView(this).apply {
             text = "AR Behaviour QA Lab"
             textSize = 25f
-            setTextColor(getColor(R.color.primary_text))
+            setTextColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.primary_text))
             setTypeface(typeface, Typeface.BOLD)
         })
         column.addView(TextView(this).apply {
             text = "Create persistent synthetic fixtures and run controlled QA scenarios against your own app's test code."
             textSize = 14f
-            setTextColor(getColor(R.color.secondary_text))
+            setTextColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.secondary_text))
             setPadding(0, dp(8), 0, dp(18))
         })
 
@@ -107,9 +108,9 @@ class AppBehaviorLabActivity : AppCompatActivity() {
         return MaterialCardView(this).apply {
             radius = dp(20).toFloat()
             cardElevation = dp(1).toFloat()
-            setCardBackgroundColor(getColor(R.color.surface))
+            setCardBackgroundColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.surface))
             strokeWidth = dp(1)
-            strokeColor = getColor(R.color.surface_variant)
+            strokeColor = ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.surface_variant)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { bottomMargin = dp(14) }
@@ -121,7 +122,7 @@ class AppBehaviorLabActivity : AppCompatActivity() {
         text = value
         textSize = 13f
         setTypeface(typeface, Typeface.BOLD)
-        setTextColor(getColor(R.color.primary))
+        setTextColor(ContextCompat.getColor(this@AppBehaviorLabActivity, R.color.primary))
         setPadding(0, 0, 0, dp(10))
     }
 
