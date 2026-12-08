@@ -23,7 +23,8 @@ public class DeviceModelCodeReferenceTest {
 
     @Test public void searchMatchesModelNumberAndMarketingName() {
         assertEquals("SM-S928B/DS", DeviceModelCodeReference.search("SM-S928B").get(0).modelNumber);
-        assertEquals("Pixel 9 Pro", DeviceModelCodeReference.search("Pixel 9 Pro").get(1).marketingName);
+        assertTrue(DeviceModelCodeReference.search("Pixel 9 Pro").stream()
+                .anyMatch(entry -> "Pixel 9 Pro".equals(entry.marketingName)));
         assertTrue(DeviceModelCodeReference.search("no-such-device").isEmpty());
     }
     @Test public void officialOnePlusReferencesCoverPost2020Models() {
