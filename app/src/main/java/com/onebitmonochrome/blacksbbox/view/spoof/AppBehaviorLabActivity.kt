@@ -64,6 +64,7 @@ class AppBehaviorLabActivity : AppCompatActivity() {
             addView(textField("Your app package", "com.example.myapp") { packageInput = it })
             addView(textField("Test profile name", "qa-profile-01") { profileInput = it })
             addView(actionButton("Generate / load persistent test identity") { generateProfile() })
+            addView(actionButton("Regenerate all test identifiers") { regenerateProfile() })
             identityOutput = bodyText("No test identity loaded yet.")
             addView(identityOutput)
         })
@@ -188,6 +189,19 @@ class AppBehaviorLabActivity : AppCompatActivity() {
             append("Saved locally · ${p.createdAtMillis}")
         }
         statusOutput.text = "Persistent test identity loaded. Values remain stable for this profile."
+    }
+
+    private fun regenerateProfile() {
+        val target = packageInput.text?.toString()?.trim().orEmpty()
+        val profileId = profileInput.text?.toString()?.trim().orEmpty()
+        if (target.isBlank() || profileId.isBlank()) {
+            statusOutput.text = "Enter both an app package and a profile name."
+            return
+        }
+        currentProfile = AppBehaviorTestKit(this).regenerateProfile(profileId, target)
+        val p = currentProfile!!
+        identityOutput.text = "New synthetic identity generated for ${p.profileId} · ${p.targetPackage}\n\nAndroid ID: ${p.androidId}\nAdvertising ID: ${p.advertisingId}\nIMEI fixture: ${p.imei}\nSerial fixture: ${p.serial}\nInstallation ID: ${p.installationId}\nFingerprint: ${p.fingerprint}"
+        statusOutput.text = "All synthetic values regenerated for this profile only."
     }
 
     private fun runNetworkScenario() {
