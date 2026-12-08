@@ -104,6 +104,9 @@ class DeviceSpoofingActivity : BaseActivity() {
     private fun initActions() {
         viewBinding.selectDeviceCatalogButton.setOnClickListener { showDeviceCatalog() }
         viewBinding.modelCodeReferenceButton.setOnClickListener { showModelCodeReference() }
+        viewBinding.behaviorTestLabButton.setOnClickListener {
+            startActivity(Intent(this, AppBehaviorLabActivity::class.java))
+        }
 
         viewBinding.acceptChangeButton.setOnClickListener {
             val manufacturer = viewBinding.deviceManufacturerEdit.text?.toString().orEmpty().trim()
